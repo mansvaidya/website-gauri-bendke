@@ -11,6 +11,12 @@
       var open = document.body.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', open);
     });
+    document.querySelectorAll('.menu a').forEach(function (a) {
+      a.addEventListener('click', function () { document.body.classList.remove('nav-open'); });
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 760) document.body.classList.remove('nav-open');
+    });
   }
 
   // Reveal
