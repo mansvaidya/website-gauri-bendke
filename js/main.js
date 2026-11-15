@@ -46,7 +46,7 @@
   });
 
   // Lightbox for project galleries
-  var gallery = document.querySelectorAll('.gallery img, .project-hero img');
+  var gallery = document.querySelectorAll('.gallery img, .project-hero img, .stack img, .small-row img');
   if (gallery.length) {
     var lb = document.createElement('div');
     lb.className = 'lightbox';
