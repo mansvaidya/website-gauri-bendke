@@ -46,7 +46,7 @@
   });
 
   // Lightbox for project galleries
-  var gallery = document.querySelectorAll('.gallery img, .project-hero img, .stack img, .small-row img');
+  var gallery = document.querySelectorAll('.gallery img, .project-hero img, .stack img, .small-row img, .pair img');
   if (gallery.length) {
     var lb = document.createElement('div');
     lb.className = 'lightbox';
@@ -79,6 +79,23 @@
       window.location.href = 'mailto:gauribendke@gmail.com?subject=' +
         encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
+  }
+
+  // Highlight the quick link for the section in view
+  var qlinks = document.querySelectorAll('.quick-links a');
+  if (qlinks.length && 'IntersectionObserver' in window) {
+    var map = {};
+    qlinks.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var so = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          qlinks.forEach(function (a) { a.classList.remove('active'); });
+          var a = map[e.target.id];
+          if (a) { a.classList.add('active'); a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('.work-section').forEach(function (s) { so.observe(s); });
   }
 
   var y = document.querySelector('[data-year]');

@@ -264,7 +264,7 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 28px; }
   .filters { gap: 18px; }
   .service li { font-size: 14px; }
 }
-html, body { overflow-x: hidden; }
+body { overflow-x: clip; }
 
 /* ---------- Project image stack + small row ---------- */
 .stack { display: flex; flex-direction: column; gap: clamp(16px, 2.4vw, 32px); align-items: center; }
@@ -276,3 +276,26 @@ html, body { overflow-x: hidden; }
 @media (max-width: 760px) { .small-row { grid-template-columns: repeat(3, 1fr); } }
 .stack-label { align-self: flex-start; margin-top: clamp(24px, 4vw, 48px); }
 .stack-label:first-child { margin-top: 0; }
+
+/* ---------- Work: quick links + sections ---------- */
+.quick-links { position: sticky; top: 84px; z-index: 40; background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.quick-inner { display: flex; gap: 32px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.quick-inner::-webkit-scrollbar { display: none; }
+.quick-links a {
+  flex-shrink: 0; padding: 18px 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted);
+  border-bottom: 1px solid transparent; margin-bottom: -1px; transition: color .2s, border-color .2s; white-space: nowrap;
+}
+.quick-links a:hover, .quick-links a.active { color: var(--ink); border-bottom-color: var(--ink); }
+.work-section { padding: clamp(56px, 8vw, 104px) 0 0; scroll-margin-top: 140px; }
+.work-section:last-of-type { padding-bottom: clamp(56px, 8vw, 104px); }
+.work-section-head { margin-bottom: clamp(24px, 3vw, 40px); }
+.work-section-head .label { display: block; margin-bottom: 10px; }
+.section-note { max-width: 640px; margin-top: 16px; color: #4a4744; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2.4vw, 32px); }
+.pair img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+@media (max-width: 760px) {
+  .quick-links { top: 72px; }
+  .quick-inner { gap: 24px; }
+  .pair { grid-template-columns: 1fr; }
+  .work-section { scroll-margin-top: 124px; }
+}
