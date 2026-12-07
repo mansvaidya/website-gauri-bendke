@@ -158,7 +158,7 @@ section { padding: clamp(72px, 11vw, 140px) 0; }
 .service figure.tall { aspect-ratio: 4 / 5; }
 
 /* ---------- About ---------- */
-.about { display: grid; grid-template-columns: 1fr 1.25fr; gap: clamp(36px, 7vw, 120px); align-items: start; }
+.about { display: grid; grid-template-columns: minmax(180px, 240px) 1fr; gap: clamp(36px, 7vw, 120px); align-items: start; }
 .portrait { aspect-ratio: 4 / 5; background: var(--stone); display: grid; place-items: center; text-align: center; color: var(--muted); font-size: 13px; position: sticky; top: 120px; }
 .portrait img { width: 100%; height: 100%; object-fit: cover; }
 .about-copy p { font-size: 17px; color: #3c3936; }
@@ -255,7 +255,7 @@ form { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 28px; }
   .stats span { text-align: right; }
   .service { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr; }
-  .portrait { position: static; }
+  .portrait { position: static; max-width: 180px; }
   form { grid-template-columns: 1fr; }
   .section-head { flex-direction: column; align-items: start; }
 }
